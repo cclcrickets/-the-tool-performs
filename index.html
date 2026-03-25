@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Soustraire deux horaires pour une durée précise">
+    <meta name="description" content="Découvrez comment soustraire deux horaires pas à pas et obtenir une durée exacte pour mieux organiser votre journée et contrôler vos heures.">
+    <meta name="keywords" content="soustraire deux horaires pour connaître une durée précise, calcul durée entre deux horaires, soustraction horaires temps de travail">
+    <meta name="author" content="Calculateur Heure">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="fr">
+    <meta name="revisit-after" content="7 days">
+    <meta name="distribution" content="global">
+    <meta name="rating" content="general">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://calculateurheure.fr/">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Soustraire deux horaires pour une durée précise">
+    <meta property="og:description" content="Découvrez comment soustraire deux horaires pas à pas et obtenir une durée exacte pour mieux organiser votre journée et contrôler vos heures.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://calculateurheure.fr/">
+    <meta property="og:site_name" content="Calculateur Heure">
+    <meta property="og:image" content="https://calculateurheure.fr/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Soustraire deux horaires">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="article:author" content="Calculateur Heure">
+    <meta property="article:published_time" content="2026-03-22T12:00:00Z">
+    <meta property="article:modified_time" content="2026-03-22T12:00:00Z">
+    <meta property="article:section" content="Calcul du temps">
+    <meta property="article:tag" content="Horaires">
+    <meta property="article:tag" content="Durée">
+    <meta property="article:tag" content="Calcul temps">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Soustraire deux horaires pour une durée précise">
+    <meta name="twitter:description" content="Découvrez comment soustraire deux horaires pas à pas et obtenir une durée exacte pour mieux organiser votre journée et contrôler vos heures.">
+    <meta name="twitter:image" content="https://calculateurheure.fr/twitter-image.jpg">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Soustraire deux horaires pour une durée précise",
+      "description": "Découvrez comment soustraire deux horaires pas à pas et obtenir une durée exacte pour mieux organiser votre journée et contrôler vos heures.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://calculateurheure.fr/og-image.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Calculateur Heure",
+        "url": "https://calculateurheure.fr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Calculateur Heure",
+        "url": "https://calculateurheure.fr/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://calculateurheure.fr/logo.png",
+          "width": 250,
+          "height": 60
+        }
+      },
+      "datePublished": "2026-03-22T12:00:00Z",
+      "dateModified": "2026-03-22T12:00:00Z",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://calculateurheure.fr/"
+      },
+      "articleSection": "Calcul du temps",
+      "keywords": ["soustraire deux horaires pour connaître une durée précise","calcul durée entre deux horaires","soustraction horaires temps de travail"]
+    }
+    </script>
+
+    <title>Soustraire deux horaires pour une durée précise</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --charcoal: #1c1c2e;
+            --deep: #12121f;
+            --teal: #00d4c8;
+            --teal-dim: rgba(0, 212, 200, 0.12);
+            --teal-glow: rgba(0, 212, 200, 0.35);
+            --cream: #f5f0e8;
+            --muted: rgba(245, 240, 232, 0.55);
+            --divider: rgba(0, 212, 200, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--deep);
+            color: var(--cream);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 24px 40px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Animated clock face background */
+        .clock-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(90vw, 520px);
+            height: min(90vw, 520px);
+            border-radius: 50%;
+            border: 1px solid var(--divider);
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .clock-bg::before {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            border: 1px solid var(--divider);
+        }
+
+        .clock-bg::after {
+            content: '';
+            position: absolute;
+            inset: 28px;
+            border-radius: 50%;
+            border: 1px dashed var(--divider);
+        }
+
+        /* Clock tick marks */
+        .clock-ticks {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(90vw, 520px);
+            height: min(90vw, 520px);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0.18;
+        }
+
+        .clock-ticks span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 10px;
+            background: var(--teal);
+            transform-origin: 1px calc(min(45vw, 260px) - 10px);
+            margin-left: -1px;
+            margin-top: calc(-1 * (min(45vw, 260px) - 10px));
+        }
+
+        /* Sweep hand */
+        .sweep-hand {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: calc(min(38vw, 210px));
+            background: linear-gradient(to bottom, var(--teal), transparent);
+            transform-origin: 1px 0;
+            margin-left: -1px;
+            margin-top: 0;
+            transform: rotate(0deg);
+            animation: sweep 10s linear infinite;
+            border-radius: 2px;
+            box-shadow: 0 0 8px var(--teal-glow);
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        @keyframes sweep {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* Hour dots */
+        .hour-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--teal);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+
+        .hero-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label::before,
+        .hero-label::after {
+            content: '—';
+            margin: 0 10px;
+            opacity: 0.5;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--cream);
+            max-width: 720px;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 24px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--teal);
+        }
+
+        .hero-sub {
+            font-size: 0.95rem;
+            color: var(--muted);
+            max-width: 480px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 48px;
+        }
+
+        .hero-time-display {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .time-pill {
+            background: var(--teal-dim);
+            border: 1px solid var(--teal);
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--teal);
+            letter-spacing: 0.05em;
+        }
+
+        .time-minus {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        .time-result {
+            background: var(--teal);
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--deep);
+            letter-spacing: 0.05em;
+        }
+
+        /* ── ARTICLE ── */
+        .article-wrapper {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* Section with left number marker */
+        .section-block {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 0 28px;
+            padding: 52px 0;
+            border-bottom: 1px solid var(--divider);
+            align-items: start;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .section-block:last-child { border-bottom: none; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-block:nth-child(1) { animation-delay: 0.1s; }
+        .section-block:nth-child(2) { animation-delay: 0.2s; }
+        .section-block:nth-child(3) { animation-delay: 0.3s; }
+        .section-block:nth-child(4) { animation-delay: 0.4s; }
+        .section-block:nth-child(5) { animation-delay: 0.5s; }
+        .section-block:nth-child(6) { animation-delay: 0.6s; }
+        .section-block:nth-child(7) { animation-delay: 0.7s; }
+
+        .section-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--teal);
+            opacity: 0.25;
+            line-height: 1;
+            padding-top: 4px;
+            text-align: right;
+        }
+
+        .section-body p {
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+            line-height: 1.85;
+            color: rgba(245, 240, 232, 0.82);
+            font-weight: 300;
+        }
+
+        .section-body a {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--teal);
+            transition: opacity 0.2s;
+        }
+
+        .section-body a:hover { opacity: 0.7; }
+
+        /* Pull-quote / highlight band */
+        .pull-quote {
+            margin: 0 0 28px;
+            padding: 28px 32px;
+            border-left: 3px solid var(--teal);
+            background: var(--teal-dim);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .pull-quote p {
+            font-family: 'Playfair Display', serif !important;
+            font-size: clamp(1.05rem, 3vw, 1.25rem) !important;
+            font-style: italic;
+            color: var(--cream) !important;
+            font-weight: 700 !important;
+            line-height: 1.6 !important;
+        }
+
+        /* Mid-article clock divider */
+        .clock-divider {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 48px 0 0;
+            margin-bottom: -20px;
+        }
+
+        .clock-divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--divider);
+        }
+
+        .clock-divider-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--teal);
+            flex-shrink: 0;
+            background: var(--teal-dim);
+        }
+
+        /* ── FOOTER ── */
+        .article-footer {
+            border-top: 1px solid var(--divider);
+            padding: 36px 24px;
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: var(--muted);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 500px) {
+            .section-block {
+                grid-template-columns: 36px 1fr;
+                gap: 0 16px;
+                padding: 40px 0;
+            }
+
+            .section-num {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 80px 20px 48px;
+            }
+
+            .hero-time-display {
+                gap: 10px;
+            }
+
+            .time-pill, .time-result {
+                font-size: 1.1rem;
+                padding: 8px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <!-- Animated clock background -->
+        <div class="clock-bg"></div>
+
+        <div class="clock-ticks" id="ticks"></div>
+        <div class="sweep-hand"></div>
+
+        <p class="hero-label">Gestion du temps</p>
+
+        <h1 class="hero-title">Soustraire deux horaires pour une <em>durée précise</em></h1>
+
+        <p class="hero-sub">Découvrez comment soustraire deux horaires pas à pas et obtenir une durée exacte pour mieux organiser votre journée et contrôler vos heures.</p>
+
+        <div class="hero-time-display">
+            <div class="time-pill">13h45</div>
+            <div class="time-minus">−</div>
+            <div class="time-pill">09h15</div>
+            <div class="time-minus">=</div>
+            <div class="time-result">4h 30</div>
+        </div>
+
+    </section>
+
+    <!-- ARTICLE -->
+    <main class="article-wrapper">
+
+        <div class="section-block">
+            <div class="section-num">01</div>
+            <div class="section-body">
+                <p>Dans la vie quotidienne comme au travail, on a souvent besoin de mesurer exactement le temps écoulé entre deux moments. Soustraire deux horaires pour connaître une durée précise permet de savoir combien de temps vous avez travaillé, combien a duré un rendez‑vous ou combien de minutes vous avez passées sur la route. Pourtant, ce calcul simple en apparence provoque souvent des erreurs, surtout lorsqu'il faut gérer les heures, les minutes et parfois le changement de jour.</p>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-num">02</div>
+            <div class="section-body">
+                <p>Pour réussir ce calcul, il faut d'abord poser clairement vos deux horaires: une heure de début et une heure de fin. La méthode de base consiste à soustraire l'heure de départ de l'heure d'arrivée. Lorsque l'horaire de fin se trouve plus tard dans la même journée, la soustraction est directe. Par exemple, entre 9h15 et 13h45, on soustrait 9h15 de 13h45 et l'on obtient 4 heures et 30 minutes. Les difficultés commencent souvent lorsque les minutes du haut sont inférieures à celles du bas, ou lorsque l'horaire de fin se situe le lendemain.</p>
+            </div>
+        </div>
+
+        <div class="clock-divider">
+            <div class="clock-divider-line"></div>
+            <div class="clock-divider-icon">⏱</div>
+            <div class="clock-divider-line"></div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-num">03</div>
+            <div class="section-body">
+                <div class="pull-quote">
+                    <p>Vous transformez alors 11h20 en 10h80 : l'heure en moins devient 60 minutes en plus.</p>
+                </div>
+                <p>Dans ces cas, il faut "emprunter" une heure pour la transformer en 60 minutes. Si vous devez calculer la durée entre 8h50 et 11h20, vous ne pouvez pas soustraire 50 de 20 directement. Vous transformez alors 11h20 en 10h80: l'heure en moins devient 60 minutes en plus. Vous pouvez ensuite faire 80 minutes moins 50 minutes, soit 30 minutes, et 10 heures moins 8 heures, soit 2 heures. La durée finale est de 2 heures et 30 minutes. Cette technique permet de gérer proprement les minutes sans approximation.</p>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-num">04</div>
+            <div class="section-body">
+                <p>Soustraire deux horaires devient encore plus délicat lorsque la période traverse minuit. Par exemple, pour un service de nuit de 22h30 à 6h15 le lendemain, il faut intégrer le changement de jour. Une solution consiste à découper le calcul en deux segments: de 22h30 à 24h00, puis de 0h00 à 6h15. Le premier segment dure 1h30, le second 6h15, ce qui donne au total 7 heures et 45 minutes. En adoptant ce type de découpage, vous garde une méthode claire même pour les horaires décalés.</p>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-num">05</div>
+            <div class="section-body">
+                <p>Faire ces calculs à la main fonctionne, mais devient vite long et source d'erreurs lorsqu'il faut répéter l'opération pour plusieurs jours, plusieurs collaborateurs ou plusieurs activités. La moindre faute sur une minute peut, à la fin d'une semaine, fausser le total d'heures. Pour éviter cette accumulation d'imprécisions, il est judicieux d'utiliser un outil simple qui gère la soustraction des horaires à votre place et applique la bonne logique pour les minutes et les changements de jour.</p>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-num">06</div>
+            <div class="section-body">
+                <p>Dans ce type de besoin, <a href="https://calculateurheure.fr/">calculatrice temps 2</a> s'insère naturellement dans votre organisation pour transformer deux simples horaires en une durée très précise. Vous indiquez une heure de début, une heure de fin, l'outil applique la bonne soustraction et vous renvoie directement le temps écoulé, sans vous soucier des emprunts d'heures ou des passages à minuit. Ce fonctionnement vous permet de vérifier vos heures de travail, vos temps de trajet ou vos rendez‑vous en quelques secondes.</p>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <div class="section-num">07</div>
+            <div class="section-body">
+                <p>Soustraire deux horaires pour connaître une durée précise n'est donc pas uniquement un exercice de calcul, c'est aussi un moyen de mieux piloter votre temps. En obtenant des durées exactes, vous contrôlez vos heures de travail, vous optimisez vos plannings et vous identifiez les moments où vos journées sont trop denses. Avec une méthode claire et un outil adapté, la gestion du temps devient plus fiable, plus simple et surtout plus proche de la réalité de vos journées.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="article-footer">
+        <p class="footer-text">⏱ Calculateur Heure &mdash; Maîtrisez chaque minute de votre journée</p>
+    </footer>
+
+    <script>
+        // Generate 60 tick marks around the clock
+        const ticksContainer = document.getElementById('ticks');
+        const radius = Math.min(window.innerWidth * 0.45, 260) - 10;
+        for (let i = 0; i < 60; i++) {
+            const span = document.createElement('span');
+            const angle = (i * 6) * Math.PI / 180;
+            const x = Math.sin(angle) * radius;
+            const y = -Math.cos(angle) * radius;
+            span.style.cssText = `
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: ${i % 5 === 0 ? '3px' : '1px'};
+                height: ${i % 5 === 0 ? '14px' : '8px'};
+                background: #00d4c8;
+                transform: translate(-50%, -100%) rotate(${i * 6}deg) translateY(${-radius}px);
+                opacity: ${i % 5 === 0 ? '0.5' : '0.2'};
+                border-radius: 2px;
+            `;
+            ticksContainer.appendChild(span);
+        }
+    </script>
+
+</body>
+</html>
